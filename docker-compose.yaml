@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: golang-shortener
+    restart: unless-stopped
+    ports:
+      - "8098:8098"
+    volumes:
+      - ./config.yaml:/app/config.yaml
+      - sqlite_data:/app/db
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  sqlite_data:

@@ -1,0 +1,12 @@
+app_env: "dev" # dev | prod
+
+server:
+  port: "8098"
+  base_url: "http://localhost:8098" # should follow port, or domains..
+
+database:
+  path: "./db/shortener.db"
+
+cache:
+  default_expiration: 5   
+  cleanup_interval: 10    
